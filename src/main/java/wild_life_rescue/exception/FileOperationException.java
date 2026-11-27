@@ -1,4 +1,11 @@
 package wild_life_rescue.exception;
 
-public class FileOperationException {
+public class FileOperationException extends RescueSystemException {
+    public FileOperationException(String message) {
+        super(message);
+    }
+
+    public FileOperationException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }
