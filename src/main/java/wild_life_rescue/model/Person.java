@@ -4,7 +4,7 @@ public abstract class Person {
     private String name;
     private String contactDetails;
 
-    public person(String name, String contactDetails){
+    public Person(String name, String contactDetails){
         this.name=name;
         this.contactDetails=contactDetails;
     }
