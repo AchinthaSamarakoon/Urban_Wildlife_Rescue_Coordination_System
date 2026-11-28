@@ -1,5 +1,5 @@
 package wild_life_rescue.model;
 
 public enum TeamStatus {
-    Available
+    Unavailable, Assigned, Available
 }

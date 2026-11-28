@@ -86,5 +86,40 @@ public class RescueTeam {
     }
 
 
+    //checks whether the team has the needed equipments for the incident
+    public boolean hasEquipment(String requiredName){
+        for(int i=0;i<equipment.size();i++){
+            if(equipment.get(i).matchesName(requiredName)){
+                return true;
+            }
+        }
+        return false;
+    }
+    //checks whether the team has the capacity for another job
+    public boolean hasCapacity(){
+        return activeIncidentIds.size()<maxSimultaneousIncidents;
+    }
+
+    //validates whether the team is valid to get the incident by calling the hasCapacity method and assign the incident to the team by updating the needed details
+    public void assignIncident(String incidentId) throws TeamUnavailableException{
+        if(status==TeamStatus.Unavailable || !hasCapacity()){
+            throw new TeamUnavailableException("Team" + teamId + "cannot take another incident");
+        }
+        activeIncidentIds.add(incidentId);
+        status=TeamStatus.Assigned;
+    }
+    //updates the needed data after the completion of a job
+    public void completeIncident(String incidentId){
+        activeIncidentIds.remove(incidentId);
+        if(activeIncidentIds.size()==0 && status==TeamStatus.Assigned){
+            status=TeamStatus.Available;
+        }
+    }
+    public void setStatus(TeamStatus status){
+        if(status!=null){
+            this.status = status;
+        }
+    }
 
 }
+
