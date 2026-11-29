@@ -40,6 +40,36 @@ public class Validator {
         return value;
     }
 
+    //validates polar question that user inputs yes or no and returns true or false
+    public static boolean polarValidator(String text)throws RescueSystemException{
+        if(text!=null){
+            String answer=text.trim();
+            if(answer.equalsIgnoreCase("yes")) {
+                return true;
+            }
+            if(answer.equalsIgnoreCase("no")) {
+                return false;
+            }
+        }
+        throw new RescueSystemException("Please answer Yes or No.");
+    }
+
+    //validates the user inputs for animal type and if valid return that animal type
+    public static AnimalType animalTypeValidator(String text) throws RescueSystemException{
+        AnimalType[] allTypesArray=AnimalType.values();//values() gives every value in the enum it makes it into array
+        String options="";
+        for(int i=0;i<allTypesArray.length;i++){
+            if(text!=null && allTypesArray[i].name().equalsIgnoreCase(text.trim())){
+                return allTypesArray[i];
+            }
+            if(i>0){
+                options=options + ", ";
+            }
+            options=options+allTypesArray[i].name();
+        }
+        throw new RescueSystemException("Invalid animal type. Choose one of: " + options);
+    }
+
 
 
 
