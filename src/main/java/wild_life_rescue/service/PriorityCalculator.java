@@ -84,4 +84,35 @@ public class PriorityCalculator {
 
 
 
+    public int locationScore(String location){
+        if(location==null){
+            return 0;
+        }
+        location = location.toLowerCase();
+        for(int i=0;i<highRiskPlaces.size();i++){
+            if(location.contains(highRiskPlaces.get(i))){
+                return 20;
+            }
+        }
+        for(int i=0;i<mediumRiskPlaces.size();i++){
+            if(location.contains(mediumRiskPlaces.get(i))){
+                return 10;
+            }
+        }
+        return 0;
+    }
+
+
+    public PriorityLevel finalPriorityLevel(int score){
+        if(score>=70){
+            return PriorityLevel.Critical;
+        }
+        if(score>=50){
+            return PriorityLevel.High;
+        }
+        if(score>=30){
+            return PriorityLevel.Medium;
+        }
+        return PriorityLevel.Low;
+    }
 }
