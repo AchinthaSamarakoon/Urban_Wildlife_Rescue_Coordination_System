@@ -67,7 +67,22 @@ public class Validator {
             }
             options=options+allTypesArray[i].name();
         }
-        throw new RescueSystemException("Invalid animal type. Choose one of: " + options);
+        throw new RescueSystemException("Invalid animal type Choose one of: " + options);
+    }
+
+    public static AnimalCondition animalConditionValidator(String text) throws RescueSystemException{
+        AnimalCondition[] allConditionsArray=AnimalCondition.values();
+        String options="";
+        for(int i=0;i<allConditionsArray.length;i++){
+            if(text!=null && allConditionsArray[i].name().equalsIgnoreCase(text.trim())){
+                return allConditionsArray[i];
+            }
+            if(i>0){
+                options=options + ", ";
+            }
+            options=options+allConditionsArray[i].name();
+        }
+        throw new RescueSystemException("Invalid animal condition Choose one of: " + options);
     }
 
 
