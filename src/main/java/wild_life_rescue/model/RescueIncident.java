@@ -2,7 +2,7 @@ package wild_life_rescue.model;
 import java.time.LocalDateTime;
 import wild_life_rescue.exception.*;
 
-public class RescueIncident {
+public class RescueIncident{
     private String incidentId;
     private Animal animal;
     private AnimalCondition condition;
@@ -19,16 +19,23 @@ public class RescueIncident {
 
     public RescueIncident(String incidentId, Animal animal, AnimalCondition condition,
                           String location, int numberOfAnimals, boolean immediateDanger,
-                          String specialRequirements, Reporter reporter) throws RescueSystemException {
-            if(incidentId == null||incidentId.isEmpty()){
-                throw new RescueSystemException("Incident ID is required.");
-            }
+                          String specialRequirements, Reporter reporter) throws RescueSystemException{
+        if(incidentId == null||incidentId.isBlank()){
+            throw new RescueSystemException("Incident ID is required.");
+        }
         if (animal == null) {
             throw new InvalidAnimalTypeException("Animal is required.");
         }
         if (location == null || location.isBlank()) {
             throw new MissingLocationException("Location is required to report an incident.");
         }
+        if (condition == null) {
+            throw new InvalidPriorityException("Animal condition is required.");
+        }
+        if (numberOfAnimals < 1) {
+            throw new InvalidPriorityException("Number of animals must be at least 1.");
+        }
+
         this.incidentId = incidentId;
         this.animal = animal;
         this.condition = condition;
@@ -39,13 +46,108 @@ public class RescueIncident {
         this.reporter = reporter;
         this.status = IncidentStatus.Assignment_Pending;
         this.reportedAt = LocalDateTime.now();
+    }
+
+
+    //getters
+
+    public String getIncidentId() {return incidentId; }
+    public Animal getAnimal() { return animal; }
+    public AnimalCondition getCondition() { return condition; }
+    public String getLocation() { return location; }
+    public int getNumberOfAnimals() { return numberOfAnimals; }
+    public boolean isImmediateDanger() { return immediateDanger; }
+    public String getSpecialRequirements() { return specialRequirements; }
+    public Reporter getReporter() { return reporter; }
+    public int getPriorityScore() { return priorityScore; }
+    public PriorityLevel getPriorityLevel() { return priorityLevel; }
+    public IncidentStatus getStatus() { return status; }
+    public String getAssignedTeamId() { return assignedTeamId; }
+    public LocalDateTime getReportedAt() { return reportedAt; }
+
+
+
+
+    //setters
+    public void setAnimal(Animal animal) throws InvalidAnimalTypeException {
+        if (animal == null) {
+            throw new InvalidAnimalTypeException("Animal is required.");
         }
-        public void setPriority(int score, PriorityLevel level) throws InvalidPriorityException{
+        this.animal = animal;
+    }
+
+    public void setCondition(AnimalCondition condition) throws InvalidPriorityException {
+        if (condition == null) {
+            throw new InvalidPriorityException("Animal condition is required.");
+        }
+        this.condition = condition;
+    }
+
+    public void setLocation(String location) throws MissingLocationException {
+        if (location == null || location.isBlank()) {
+            throw new MissingLocationException("Location is required to report an incident.");
+        }
+        this.location = location.trim();
+    }
+
+    public void setNumberOfAnimals(int numberOfAnimals) throws InvalidPriorityException {
+        if (numberOfAnimals < 1) {
+            throw new InvalidPriorityException("Number of animals must be at least 1.");
+        }
+        this.numberOfAnimals = numberOfAnimals;
+    }
+
+    public void setImmediateDanger(boolean immediateDanger) {
+        this.immediateDanger = immediateDanger;
+    }
+
+    public void setSpecialRequirements(String specialRequirements) {
+        this.specialRequirements = specialRequirements;
+    }
+
+    public void setPriority(int score, PriorityLevel level) throws InvalidPriorityException{
         if(level==null||score<=0){
             throw new InvalidPriorityException("Invalid priority level");
         }
         this.priorityScore = score;
         this.priorityLevel = level;
+    }
+
+    public void setStatus(IncidentStatus status){
+        if(status != null){
+            this.status = status;
         }
+    }
+
+    public void setReportedAt(LocalDateTime reportedAt){
+        if(reportedAt != null){
+            this.reportedAt = reportedAt;
+        }
+    }
+
+
+
+
+
+
+    //sorting
+
+    //returns true if the incident should be handled first
+    //a higher score comes should done first
+    //if the score is simmilar the earlier report comes first
+
+    public boolean isMoreUrgentThan(RescueIncident other){
+        if(this.priorityScore > other.priorityScore){
+            return true;
+        }
+        if(this.priorityScore < other.priorityScore){
+            return false;
+        }
+        if(this.reportedAt.isBefore(other.reportedAt)){
+            return true;
+        }
+        return false;
+    }
+
 }
 
