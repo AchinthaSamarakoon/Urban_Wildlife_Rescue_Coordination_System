@@ -115,4 +115,15 @@ public class PriorityCalculator {
         }
         return PriorityLevel.Low;
     }
+
+    // adds the four criteria to get the total score
+    public int calculateScore(AnimalCondition condition, boolean immediateDanger,
+                              int numberOfAnimals, String location) {
+        int conditionPoints = conditionScore(condition);
+        int dangerPoints = dangerScore(immediateDanger);
+        int countPoints = animalCountScore(numberOfAnimals);
+        int locationPoints = locationScore(location);
+        int totalScore = conditionPoints + dangerPoints + countPoints + locationPoints;
+        return totalScore;
+    }
 }
