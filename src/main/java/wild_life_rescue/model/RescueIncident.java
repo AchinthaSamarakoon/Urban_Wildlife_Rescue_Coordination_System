@@ -2,7 +2,7 @@ package wild_life_rescue.model;
 import java.time.LocalDateTime;
 import wild_life_rescue.exception.*;
 
-public class RescueIncident{
+public class RescueIncident implements CsvSerializable{
     private String incidentId;
     private Animal animal;
     private AnimalCondition condition;
@@ -148,6 +148,50 @@ public class RescueIncident{
         }
         return false;
     }
+
+
+
+
+
+
+
+    // a comma inside the text would break the CSV columns, so it is replaced with a space.
+    //its for the data that already has a comma included in the data
+    // null becomes an empty text.
+    private String clean(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.replace(",", " ").trim();
+    }
+
+
+
+
+    //converts the objects into a single comma separated format so it can bw saved to a file later
+    @Override
+    public String toCsvFormat() {
+        String reporterName = "";
+        String reporterContact = "";
+        String reporterType = "";
+        if (reporter != null) {
+            reporterName = reporter.getName();
+            reporterContact = reporter.getContactDetails();
+            reporterType = reporter.getRepoterType();
+        }
+        String level = "";
+        if (priorityLevel != null) {
+            level = priorityLevel.name();
+        }
+        return clean(incidentId) + "," + animal.getAnimalType().name() + "," + condition.name() + ","
+                + clean(location) + "," + numberOfAnimals + "," + immediateDanger + ","
+                + clean(specialRequirements) + "," + clean(reporterName) + ","
+                + clean(reporterContact) + "," + clean(reporterType) + ","
+                + priorityScore + "," + level + "," + status.name() + ","
+                + clean(assignedTeamId) + "," + reportedAt;
+    }
+
+
 
 }
 
