@@ -63,7 +63,7 @@ public class PriorityCalculator {
     //animal urgency score calculator
     public int dangerScore(boolean imidiateDanger){
         if(imidiateDanger){
-            return 300;
+            return 30;
         }
         return 0;
     }
