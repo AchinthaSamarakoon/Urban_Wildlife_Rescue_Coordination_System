@@ -71,4 +71,21 @@ public class IncidentManager {
         teams.add(team);
     }
 
+    //Generates incident id with the correct format: INC001
+    private String incidentIdGenerator(String incidentId){
+        while(true){
+            String number=String.valueOf(nextIncidentNumber);
+            while(number.length()<3){
+                number="0" + number;
+            }
+            String id="INC" + number;
+            nextIncidentNumber=nextIncidentNumber+1;
+            if(findIncident(incidentId) == null){
+                return id;
+            }
+        }
+    }
+
+
+
 }
