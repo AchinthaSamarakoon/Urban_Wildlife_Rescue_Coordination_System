@@ -72,20 +72,44 @@ public class IncidentManager {
     }
 
     //Generates incident id with the correct format: INC001
-    private String incidentIdGenerator(String incidentId){
-        while(true){
+    private String incidentIdGenerator(){
+        String id = "";
+        boolean idIsFree = false;
+        while(!idIsFree){
             String number=String.valueOf(nextIncidentNumber);
             while(number.length()<3){
                 number="0" + number;
             }
-            String id="INC" + number;
+            id="INC" + number;
             nextIncidentNumber=nextIncidentNumber+1;
-            if(findIncident(incidentId) == null){
-                return id;
+            RescueIncident existing = findIncident(id);
+            if(existing == null){
+                idIsFree = true;
             }
         }
+        return id;
     }
 
+    //creates the incident with a new id and calculates its priority
+    public RescueIncident reportIncident(AnimalType type, AnimalCondition condition, String location,
+                                         int numberOfAnimals, boolean immediateDanger,
+                                         String specialRequirements, Reporter reporter) throws RescueSystemException{
+        Animal animal=new Animal(type);
+        String newId = incidentIdGenerator();
+        RescueIncident incident= new RescueIncident(incidentIdGenerator(), animal, condition,
+                location, numberOfAnimals, immediateDanger, specialRequirements, reporter);
+        priorityCalculaterSender(incident);
+        addIncident(incident);
+        return incident;
+    }
+
+    //gets the incident and send it the methods in the priority calculator class
+    public void priorityCalculaterSender(RescueIncident incident) throws InvalidPriorityException {
+        int score = calculator.calculateScore(incident.getCondition(), incident.isImmediateDanger(),
+                incident.getNumberOfAnimals(), incident.getLocation());
+        PriorityLevel level = calculator.finalPriorityLevel(score);
+        incident.setPriority(score, level);
+    }
 
 
 }
