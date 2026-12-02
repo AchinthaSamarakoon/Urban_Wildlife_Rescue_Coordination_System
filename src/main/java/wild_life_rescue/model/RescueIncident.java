@@ -2,7 +2,7 @@ package wild_life_rescue.model;
 import java.time.LocalDateTime;
 import wild_life_rescue.exception.*;
 
-public class RescueIncident implements CsvSerializable{
+public class RescueIncident implements CsvSerializable, Comparable<RescueIncident> {
     private String incidentId;
     private Animal animal;
     private AnimalCondition condition;
@@ -149,7 +149,56 @@ public class RescueIncident implements CsvSerializable{
         return false;
     }
 
+    // turns the priority level into a number so levels can be compared: bigger = more urgent
+    // an incident that is not assessed yet gets 0
+    private int levelRank() {
+        if (priorityLevel == PriorityLevel.Critical) {
+            return 4;
+        }
+        if (priorityLevel == PriorityLevel.High) {
+            return 3;
+        }
+        if (priorityLevel == PriorityLevel.Medium) {
+            return 2;
+        }
+        if (priorityLevel == PriorityLevel.Low) {
+            return 1;
+        }
+        return 0;
+    }
 
+
+
+    // tells Java how to put two incidents in order, used by Collections.sort.
+// returns a negative number if this incident comes BEFORE the other one,
+// a positive number if it comes AFTER, and 0 if they are equal.
+// 1) a higher priority level comes first (all Critical before High, High before Medium...)
+// 2) the same level: the higher score comes first
+// 3) the same score: the earlier report comes first
+    @Override
+    public int compareTo(RescueIncident other) {
+        int myRank = this.levelRank();
+        int otherRank = other.levelRank();
+        if (myRank > otherRank) {
+            return -1;
+        }
+        if (myRank < otherRank) {
+            return 1;
+        }
+        if (this.priorityScore > other.priorityScore) {
+            return -1;
+        }
+        if (this.priorityScore < other.priorityScore) {
+            return 1;
+        }
+        if (this.reportedAt.isBefore(other.reportedAt)) {
+            return -1;
+        }
+        if (this.reportedAt.isAfter(other.reportedAt)) {
+            return 1;
+        }
+        return 0;
+    }
 
 
 
