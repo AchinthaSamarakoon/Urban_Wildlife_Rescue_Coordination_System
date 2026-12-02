@@ -77,4 +77,47 @@ public class TeamMatcher {
         return true;
     }
 
+
+    //out of those qualified teams and sort them according to how busy they are (least busy first)
+    //returns a list of those teams
+    public ArrayList<RescueTeam> findSuitableTeams(ArrayList<RescueTeam> allTeams, AnimalType type,
+            String requiredSkill, String requiredEquipment) {
+        ArrayList<RescueTeam> suitable = new ArrayList<>();
+        for (int i = 0; i < allTeams.size(); i++) {
+            RescueTeam team = allTeams.get(i);
+            boolean isSuitableTeam = isSuitable(team, type, requiredSkill, requiredEquipment);
+            if (isSuitableTeam) {
+                suitable.add(team);
+            }
+        }
+        // selection sort: each round, move the team with the lowest workload to the front
+        for (int i = 0; i < suitable.size() - 1; i++) {
+            int lowest = i;
+            for (int j = i + 1; j < suitable.size(); j++) {
+                int workloadJ = suitable.get(j).getCurrentWorkload();
+                int workloadLowest = suitable.get(lowest).getCurrentWorkload();
+                if (workloadJ < workloadLowest) {
+                    lowest = j;
+                }
+            }
+            RescueTeam temp = suitable.get(i);
+            suitable.set(i, suitable.get(lowest));
+            suitable.set(lowest, temp);
+        }
+        return suitable;
+    }
+
+
+    //assigns team  to a incident after a final validation
+    public void assignTeam(RescueTeam team, String incidentId, String requiredEquipment)
+        throws MissingEquipmentException, TeamUnavailableException {
+        boolean hasTheEquipment = hasRequiredEquipment(team, requiredEquipment);
+        if (!hasTheEquipment) {
+            throw new MissingEquipmentException("Team " + team.getTeamId()
+                    + " does not have the required equipment: " + requiredEquipment);
+        }
+        team.assignIncident(incidentId);
+    }
+
+
 }
