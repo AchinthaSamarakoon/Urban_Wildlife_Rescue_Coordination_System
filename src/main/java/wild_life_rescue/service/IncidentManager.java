@@ -161,6 +161,64 @@ public class IncidentManager {
 
 
 
+                                                //Team matching//
+
+
+    //gets the incident's animal type and special requirements and seed it to findSuitableTeams() method
+    public ArrayList<RescueTeam> suggestTeams(RescueIncident incident) {
+        AnimalType type = incident.getAnimal().getAnimalType();
+        // the special requirements text is used as the required equipment (e.g. "climbing equipment")
+        String requiredEquipment = incident.getSpecialRequirements();
+        ArrayList<RescueTeam> suitableTeams = matcher.findSuitableTeams(teams, type, "", requiredEquipment);
+        return suitableTeams;
+    }
+
+
+    //checks the incident and team details are valid before assigning
+    public void assignTeam(String incidentId, String teamId) throws RescueSystemException {
+        RescueIncident incident = findIncident(incidentId);
+        if (incident == null) {
+            throw new RescueSystemException("No incident with ID " + incidentId);
+        }
+        RescueTeam team = findTeam(teamId);
+        if (team == null) {
+            throw new InvalidTeamInfoException("No team with ID " + teamId);
+        }
+        IncidentStatus status = incident.getStatus();
+        if (status != IncidentStatus.Assignment_Pending) {
+            throw new RescueSystemException("Incident " + incident.getIncidentId() + " is not waiting for a team.");
+        }
+        AnimalType type = incident.getAnimal().getAnimalType();
+        boolean canHandleAnimal = team.canHandle(type);
+        if (!canHandleAnimal) {
+            throw new InvalidTeamInfoException("Team " + team.getTeamId() + " cannot handle this animal type.");
+        }
+        matcher.assignTeam(team, incident.getIncidentId(), incident.getSpecialRequirements());
+        // the lines below only run if no exception was thrown above
+        incident.setAssignedTeamId(team.getTeamId());
+        incident.setStatus(IncidentStatus.Assigned);
+    }
+
+
+    //checks the incident and team details are valid after the completion of a incident
+    public void completeIncident(String incidentId) throws RescueSystemException {
+        RescueIncident incident = findIncident(incidentId);
+        if (incident == null) {
+            throw new RescueSystemException("No incident with ID " + incidentId);
+        }
+        IncidentStatus status = incident.getStatus();
+        if (status != IncidentStatus.Assigned) {
+            throw new RescueSystemException("Only an assigned incident can be completed.");
+        }
+        RescueTeam team = findTeam(incident.getAssignedTeamId());
+        if (team != null) {
+            team.completeIncident(incident.getIncidentId());
+        }
+        incident.setStatus(IncidentStatus.Completed);
+    }
+
+
+
 
 
 
