@@ -126,6 +126,11 @@ public class RescueIncident implements CsvSerializable, Comparable<RescueInciden
     }
 
 
+    public void setAssignedTeamId(String assignedTeamId) {
+        this.assignedTeamId = assignedTeamId;
+    }
+
+
 
 
 
