@@ -1,5 +1,6 @@
 package wild_life_rescue.service;
 
+import java.util.Collections;
 import java.util.ArrayList;
 import wild_life_rescue.exception.*;
 import wild_life_rescue.model.*;
@@ -96,7 +97,7 @@ public class IncidentManager {
                                          String specialRequirements, Reporter reporter) throws RescueSystemException{
         Animal animal=new Animal(type);
         String newId = incidentIdGenerator();
-        RescueIncident incident= new RescueIncident(incidentIdGenerator(), animal, condition,
+        RescueIncident incident= new RescueIncident(newId, animal, condition,
                 location, numberOfAnimals, immediateDanger, specialRequirements, reporter);
         priorityCalculaterSender(incident);
         addIncident(incident);
@@ -110,6 +111,57 @@ public class IncidentManager {
         PriorityLevel level = calculator.finalPriorityLevel(score);
         incident.setPriority(score, level);
     }
+
+    // returns all incidents with the most urgent first (Critical before High and so on)
+    public ArrayList<RescueIncident> getSortedIncidents() {
+        ArrayList<RescueIncident> sorted = new ArrayList<>(incidents);   // make a copy and sort that copy not the original
+        sortByUrgency(sorted);
+        return sorted;
+    }
+
+
+    // Loops through incidents, collects only those with IncidentStatus.Assignment_Pending
+    // sorts that filtered list by urgency, and returns it.
+    public ArrayList<RescueIncident> getPendingIncidents() {
+        ArrayList<RescueIncident> pending = new ArrayList<>();
+        for (int i = 0; i < incidents.size(); i++) {
+            RescueIncident current = incidents.get(i);
+            IncidentStatus status = current.getStatus();
+            if (status == IncidentStatus.Assignment_Pending) {
+                pending.add(current);
+            }
+        }
+        sortByUrgency(pending);
+        return pending;
+    }
+
+
+
+    // Loops through incidents, collects only those with IncidentStatus.Completed
+    // sorts that filtered list by urgency, and returns it.
+    public ArrayList<RescueIncident> getCompletedIncidents() {
+        ArrayList<RescueIncident> completed = new ArrayList<>();
+        for (int i = 0; i < incidents.size(); i++) {
+            RescueIncident current = incidents.get(i);
+            IncidentStatus status = current.getStatus();
+            if (status == IncidentStatus.Completed) {
+                completed.add(current);
+            }
+        }
+        sortByUrgency(completed);
+        return completed;
+    }
+
+
+    //calls the sort in collection
+    //which uses RescueIncident's compareTo method to order incidents from most urgent to least urgent.
+    private void sortByUrgency(ArrayList<RescueIncident> list) {
+        Collections.sort(list);
+    }
+
+
+
+
 
 
 }
