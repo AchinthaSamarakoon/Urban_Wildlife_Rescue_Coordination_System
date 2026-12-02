@@ -10,7 +10,7 @@ import wild_life_rescue.model.*;
 // required equipment, team availability and current workload.
 public class TeamMatcher {
 
-    //check whether the team has the required skill for incidentand returns true and false
+    //check whether the team has the required skill for incident returns true or false
     public boolean hasSkill(RescueTeam team, String requiredSkill) {
         if (requiredSkill == null || requiredSkill.isBlank()) {
             return true;
@@ -39,5 +39,42 @@ public class TeamMatcher {
         }
     }
 
+
+    //check whether the team is currently available or not returns true or false
+    public boolean isAvailable(RescueTeam team) {
+        TeamStatus status = team.getStatus();
+        if (status == TeamStatus.Unavailable) {
+            return false;
+        }
+        boolean hasRoom = team.hasCapacity();
+        if (hasRoom) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
+    //depends on the above method's output this method decides whether its suitable to give the team the incident
+    //considering all the outputs from the above methods
+    public boolean isSuitable(RescueTeam team, AnimalType type, String requiredSkill, String requiredEquipment) {
+        boolean canHandleAnimal = team.canHandle(type);
+        if (!canHandleAnimal) {
+            return false;
+        }
+        boolean hasTheSkill = hasSkill(team, requiredSkill);
+        if (!hasTheSkill) {
+            return false;
+        }
+        boolean hasTheEquipment = hasRequiredEquipment(team, requiredEquipment);
+        if (!hasTheEquipment) {
+            return false;
+        }
+        boolean available = isAvailable(team);
+        if (!available) {
+            return false;
+        }
+        return true;
+    }
 
 }
