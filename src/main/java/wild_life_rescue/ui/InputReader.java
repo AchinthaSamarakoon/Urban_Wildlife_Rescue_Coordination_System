@@ -75,4 +75,72 @@ public class InputReader {
         return result;
     }
 
+
+    //passes the user input numbers to intvalidator method
+    public static int askNumber(String prompt, String fieldName) {
+        int result = 0;
+        boolean valid = false;
+        while (!valid) {
+            String text = readLine(prompt);
+            try {
+                result = Validator.intvalidator(text, fieldName);
+                valid = true;
+            } catch (RescueSystemException e) {
+                ConsolePrinter.printMessage(e.getMessage());
+            }
+        }
+        return result;
+    }
+
+    //validates yes or no question inputs
+    public static boolean askYesNo(String prompt) {
+        boolean result = false;
+        boolean valid = false;
+        while (!valid) {
+            String text = readLine(prompt + " (yes/no): ");
+            try {
+                result = Validator.polarValidator(text);
+                valid = true;
+            } catch (RescueSystemException e) {
+                ConsolePrinter.printMessage(e.getMessage());
+            }
+        }
+        return result;
+    }
+
+
+
+    //validates the user input for animal type
+    public static AnimalType askAnimalType() {
+        AnimalType result = null;
+        boolean valid = false;
+        while (!valid) {
+            String text = readLine("Animal type (Bird, Reptile, Mammal): ");
+            try {
+                result = Validator.animalTypeValidator(text);
+                valid = true;
+            } catch (RescueSystemException e) {
+                ConsolePrinter.printMessage(e.getMessage());
+            }
+        }
+        return result;
+    }
+
+
+
+    //validates the user input for animal condition
+    public static AnimalCondition askCondition() {
+        AnimalCondition result = null;
+        boolean valid = false;
+        while (!valid) {
+            String text = readLine("Condition (Trapped, Abandoned, Injured): ");
+            try {
+                result = Validator.animalConditionValidator(text);
+                valid = true;
+            } catch (RescueSystemException e) {
+                ConsolePrinter.printMessage(e.getMessage());
+            }
+        }
+        return result;
+    }
 }
