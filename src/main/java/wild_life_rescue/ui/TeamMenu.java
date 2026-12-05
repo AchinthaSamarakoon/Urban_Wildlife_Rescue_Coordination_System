@@ -32,4 +32,69 @@ public class TeamMenu {
         }
     }
 
+
+
+
+
+
+    //lets the user create a new team consist of at least one member
+    //this method gets the user input for each field one by one and validate it and get saved to the objects
+    private static void addTeam(IncidentManager manager) {
+        ConsolePrinter.printBanner("ADD A TEAM");
+        String teamId = InputReader.askText("Team ID (e.g. T003): ", "Team ID");
+
+        ArrayList<TeamMember> members = new ArrayList<>();
+        boolean more = true;
+        while (more) {
+            String name = InputReader.askText("Member name: ", "Name");
+            String contact = InputReader.askText("Member contact: ", "Contact");
+            String role = InputReader.askText("Member role (Leader, Medic ...): ", "Role");
+            members.add(new TeamMember(name, contact, role));
+            more = InputReader.askYesNo("Add another member?");
+        }
+
+        ArrayList<AnimalType> categories = new ArrayList<>();
+        more = true;
+        while (more) {
+            AnimalType type = InputReader.askAnimalType();
+            if (categories.contains(type)) {
+                ConsolePrinter.printMessage("Already added.");
+            } else {
+                categories.add(type);
+            }
+            more = InputReader.askYesNo("Add another animal category?");
+        }
+
+        ArrayList<String> skills = new ArrayList<>();
+        more = InputReader.askYesNo("Add skills?");
+        while (more) {
+            skills.add(InputReader.askText("Skill: ", "Skill"));
+            more = InputReader.askYesNo("Add another skill?");
+        }
+
+        ArrayList<Equipment> equipment = new ArrayList<>();
+        more = InputReader.askYesNo("Add equipment?");
+        while (more) {
+            String equipmentId = InputReader.askText("Equipment ID (e.g. E010): ", "Equipment ID");
+            String equipmentName = InputReader.askText("Equipment name: ", "Equipment name");
+            try {
+                equipment.add(new Equipment(equipmentId, equipmentName));
+            } catch (RescueSystemException e) {
+                ConsolePrinter.printMessage(e.getMessage());
+            }
+            more = InputReader.askYesNo("Add more equipment?");
+        }
+
+        int max = InputReader.askNumber("Maximum simultaneous incidents: ", "Maximum incidents");
+
+        try {
+            RescueTeam team = new RescueTeam(teamId, members, categories, skills, equipment, max);
+            manager.addTeam(team);
+            ConsolePrinter.printMessage("Team " + team.getTeamId() + " added.");
+        } catch (RescueSystemException e) {
+            ConsolePrinter.printMessage("Could not add the team: " + e.getMessage());
+        }
+    }
+}
+
 }
