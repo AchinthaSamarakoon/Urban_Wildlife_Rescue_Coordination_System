@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import wild_life_rescue.exception.*;
 
-public class RescueTeam {
+public class RescueTeam implements CsvSerializable{
     private String teamId;
     private ArrayList<TeamMember> members;
     private ArrayList<AnimalType> animalCategories;
@@ -121,5 +121,52 @@ public class RescueTeam {
         }
     }
 
+
+
+
+    //makes the  formated text to save into the csv
+    // teamId,members,animalCategories,skills,equipment,maxIncidents,status
+    // members are  name|contact|role  and equipment is  id|name  (each item separated by ;)
+    @Override
+    public String toCsvFormat() {
+        String memberText = "";
+        for (int i = 0; i < members.size(); i++) {
+            if (i > 0) {
+                memberText = memberText + ";";
+            }
+            TeamMember member = members.get(i);
+            memberText = memberText + member.getName() + "|" + member.getContactDetails()
+                    + "|" + member.getMemberRole();
+        }
+
+        String categoryText = "";
+        for (int i = 0; i < animalCategories.size(); i++) {
+            if (i > 0) {
+                categoryText = categoryText + ";";
+            }
+            categoryText = categoryText + animalCategories.get(i).name();
+        }
+
+        String skillText = "";
+        for (int i = 0; i < skills.size(); i++) {
+            if (i > 0) {
+                skillText = skillText + ";";
+            }
+            skillText = skillText + skills.get(i);
+        }
+
+        String equipmentText = "";
+        for (int i = 0; i < equipment.size(); i++) {
+            if (i > 0) {
+                equipmentText = equipmentText + ";";
+            }
+            Equipment item = equipment.get(i);
+            equipmentText = equipmentText + item.getEquipmentId() + "|" + item.getName();
+        }
+
+        String line = teamId + "," + memberText + "," + categoryText + "," + skillText + ","
+                + equipmentText + "," + maxSimultaneousIncidents + "," + status.name();
+        return line;
+    }
 }
 

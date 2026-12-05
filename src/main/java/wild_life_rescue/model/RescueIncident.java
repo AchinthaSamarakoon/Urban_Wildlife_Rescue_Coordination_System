@@ -225,24 +225,16 @@ public class RescueIncident implements CsvSerializable, Comparable<RescueInciden
     //converts the objects into a single comma separated format so it can bw saved to a file later
     @Override
     public String toCsvFormat() {
-        String reporterName = "";
-        String reporterContact = "";
-        String reporterType = "";
-        if (reporter != null) {
-            reporterName = reporter.getName();
-            reporterContact = reporter.getContactDetails();
-            reporterType = reporter.getRepoterType();
+        String teamIdText = "";
+        if (assignedTeamId != null) {
+            teamIdText = assignedTeamId;
         }
-        String level = "";
-        if (priorityLevel != null) {
-            level = priorityLevel.name();
-        }
-        return clean(incidentId) + "," + animal.getAnimalType().name() + "," + condition.name() + ","
-                + clean(location) + "," + numberOfAnimals + "," + immediateDanger + ","
-                + clean(specialRequirements) + "," + clean(reporterName) + ","
-                + clean(reporterContact) + "," + clean(reporterType) + ","
-                + priorityScore + "," + level + "," + status.name() + ","
-                + clean(assignedTeamId) + "," + reportedAt;
+        String line = incidentId + "," + animal.getAnimalType().name() + "," + condition.name() + ","
+                + location + "," + numberOfAnimals + "," + immediateDanger + ","
+                + specialRequirements + "," + reporter.getName() + "," + reporter.getContactDetails()
+                + "," + reporter.getRepoterType() + "," + priorityScore + "," + priorityLevel.name()
+                + "," + status.name() + "," + teamIdText + "," + reportedAt;
+        return line;
     }
 
 
