@@ -45,4 +45,38 @@ public class IncidentMenu {
         }
     }
 
+
+    //takes the inputs for the report from the user and passes it onto the input reader to validate the user input
+    private static void reportIncident(IncidentManager manager) {
+        ConsolePrinter.printBanner("REPORT AN INCIDENT");
+        String name = InputReader.askText("Your name: ", "Name");
+        String contact = InputReader.askText("Your contact number: ", "Contact");
+        System.out.println("  Reporter type: 1. Public   2. Staff");
+        int typeChoice = InputReader.askChoice(1, 2);
+        String reporterType;
+        if (typeChoice == 1) {
+            reporterType = "Public";
+        } else {
+            reporterType = "Staff";
+        }
+        Reporter reporter = new Reporter(name, contact, reporterType);
+
+        AnimalType type = InputReader.askAnimalType();
+        AnimalCondition condition = InputReader.askCondition();
+        String location = InputReader.askLocation();
+        int count = InputReader.askNumber("Number of animals: ", "Number of animals");
+        boolean danger = InputReader.askYesNo("Is the animal in immediate danger?");
+        String requirements = InputReader.readLine("Special requirements (press Enter for none): ").trim();
+
+        try {
+            RescueIncident incident = manager.reportIncident(type, condition, location,
+                    count, danger, requirements, reporter);
+            ConsolePrinter.printMessage("Incident " + incident.getIncidentId() + " reported. Priority: "
+                    + incident.getPriorityLevel() + " (score " + incident.getPriorityScore() + ")");
+        } catch (RescueSystemException e) {
+            ConsolePrinter.printMessage("Could not report the incident: " + e.getMessage());
+        }
+    }
+
+
 }
