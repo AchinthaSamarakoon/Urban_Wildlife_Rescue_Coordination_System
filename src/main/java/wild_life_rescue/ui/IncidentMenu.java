@@ -149,4 +149,30 @@ public class IncidentMenu {
             ConsolePrinter.printMessage("Could not assign: " + e.getMessage());
         }
     }
+
+
+
+
+
+    //shows the user currently assigned incidents and lets the user to make the incident complete after user input
+    private static void completeIncident(IncidentManager manager) {
+        ArrayList<RescueIncident> all = manager.getIncidents();
+        ArrayList<RescueIncident> assigned = new ArrayList<>();
+        for (int i = 0; i < all.size(); i++) {
+            if (all.get(i).getStatus() == IncidentStatus.Assigned) {
+                assigned.add(all.get(i));
+            }
+        }
+        ConsolePrinter.printIncidentList(assigned);
+        if (assigned.size() == 0) {
+            return;
+        }
+        String id = InputReader.askText("Incident ID to complete: ", "Incident ID");
+        try {
+            manager.completeIncident(id);
+            ConsolePrinter.printMessage("Incident " + id + " marked as completed.");
+        } catch (RescueSystemException e) {
+            ConsolePrinter.printMessage("Could not complete: " + e.getMessage());
+        }
+    }
 }
