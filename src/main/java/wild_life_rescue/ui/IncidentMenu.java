@@ -9,6 +9,7 @@ import wild_life_rescue.service.IncidentManager;
 public class IncidentMenu {
     private IncidentMenu() {}
 
+    //display the incident main menu and let the user inputs a number and it will guide the user to the valid menu depending on the user input
     public static void run(IncidentManager manager, FileManager fileManager) {
         boolean running = true;
         while (running) {
@@ -79,4 +80,47 @@ public class IncidentMenu {
     }
 
 
+
+    //lets the user edits a incident detail after entering a valid incident id
+    private static void editIncident(IncidentManager manager) {
+        ArrayList<RescueIncident> pending = manager.getPendingIncidents();
+        ConsolePrinter.printIncidentList(pending);
+        if (pending.size() == 0) {
+            return;
+        }
+        String id = InputReader.askText("Incident ID to edit: ", "Incident ID");
+        RescueIncident incident = manager.findIncident(id);
+        if (incident == null) {
+            ConsolePrinter.printMessage("No incident with ID " + id);
+            return;
+        }
+        if (incident.getStatus() != IncidentStatus.Assignment_Pending) {
+            ConsolePrinter.printMessage("Only pending incidents can be edited.");
+            return;
+        }
+
+        System.out.println("  1. Animal type  2. Condition  3. Location");
+        System.out.println("  4. Number of animals  5. Immediate danger  6. Special requirements");
+        int field = InputReader.askChoice(1, 6);
+        try {
+            if (field == 1) {
+                incident.setAnimal(new Animal(InputReader.askAnimalType()));
+            } else if (field == 2) {
+                incident.setCondition(InputReader.askCondition());
+            } else if (field == 3) {
+                incident.setLocation(InputReader.askLocation());
+            } else if (field == 4) {
+                incident.setNumberOfAnimals(InputReader.askNumber("Number of animals: ", "Number of animals"));
+            } else if (field == 5) {
+                incident.setImmediateDanger(InputReader.askYesNo("Is the animal in immediate danger?"));
+            } else {
+                incident.setSpecialRequirements(InputReader.readLine("Special requirements: ").trim());
+            }
+            manager.priorityCalculaterSender(incident);
+            ConsolePrinter.printMessage("Incident updated. New priority: " + incident.getPriorityLevel()
+                    + " (score " + incident.getPriorityScore() + ")");
+        } catch (RescueSystemException e) {
+            ConsolePrinter.printMessage("Could not update: " + e.getMessage());
+        }
+    }
 }
