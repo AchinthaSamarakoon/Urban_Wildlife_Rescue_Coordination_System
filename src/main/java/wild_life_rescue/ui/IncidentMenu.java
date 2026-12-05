@@ -123,4 +123,30 @@ public class IncidentMenu {
             ConsolePrinter.printMessage("Could not update: " + e.getMessage());
         }
     }
+
+
+
+    //shows the user pending incidents lists suggested incidents for the selected incident takes the team id and assign
+    private static void assignTeam(IncidentManager manager) {
+        ArrayList<RescueIncident> pending = manager.getPendingIncidents();
+        ConsolePrinter.printIncidentList(pending);
+        if (pending.size() == 0) {
+            return;
+        }
+        String id = InputReader.askText("Incident ID to assign: ", "Incident ID");
+        RescueIncident incident = manager.findIncident(id);
+        if (incident == null) {
+            ConsolePrinter.printMessage("No incident with ID " + id);
+            return;
+        }
+        ArrayList<RescueTeam> suggested = manager.suggestTeams(incident);
+        ConsolePrinter.printSuggestedTeams(suggested);
+        String teamId = InputReader.askText("Team ID to assign: ", "Team ID");
+        try {
+            manager.assignTeam(incident.getIncidentId(), teamId);
+            ConsolePrinter.printMessage("Team " + teamId + " assigned to " + incident.getIncidentId());
+        } catch (RescueSystemException e) {
+            ConsolePrinter.printMessage("Could not assign: " + e.getMessage());
+        }
+    }
 }
