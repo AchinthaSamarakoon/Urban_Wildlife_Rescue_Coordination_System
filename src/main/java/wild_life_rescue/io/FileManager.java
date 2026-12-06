@@ -125,5 +125,43 @@ public class FileManager {
     }
 
 
+    //Read lines from the teams csv using a loop that counts per line and also skips blank lines and faulty lines
+    public ArrayList<String> loadIncidents(IncidentManager manager) throws FileOperationException {
+        ArrayList<String> problems = new ArrayList<>();
+        ArrayList<String> lines = readFile(incidentsPath);
+        for (int i = 1; i < lines.size(); i++) {          // i = 1 skips the header line
+            if (lines.get(i).isBlank()) {
+                continue;
+            }
+            try {
+                RescueIncident incident = parseIncident(lines.get(i));
+                manager.addIncident(incident);
+            } catch (RescueSystemException e) {
+                problems.add("Incidents file, line " + (i + 1) + " skipped: " + e.getMessage());
+            } catch (RuntimeException e) {
+                problems.add("Incidents file, line " + (i + 1) + " skipped: the data is not in the expected format.");
+            }
+        }
+        return problems;
+    }
+
+    //checks whether the file does not exist yet
+    //and creates a list to add errors happened during the data writing
+    private ArrayList<String> readFile(String path) throws FileOperationException {
+        ArrayList<String> lines = new ArrayList<>();
+        File file = new File(path);
+        if (file.exists()) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+                String line = reader.readLine();
+                while (line != null) {
+                    lines.add(line);
+                    line = reader.readLine();
+                }
+            } catch (IOException e) {
+                throw new FileOperationException("Could not read " + path, e);
+            }
+        }
+        return lines;
+    }
 
 }
