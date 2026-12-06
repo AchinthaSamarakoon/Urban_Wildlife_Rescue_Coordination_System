@@ -239,8 +239,34 @@ public class FileManager {
         RescueTeam team = new RescueTeam(parts[0], members, categories, skills, equipment, max);
         team.setStatus(TeamStatus.valueOf(parts[6]));
         return team;
-
-
-
     }
+
+
+    //after the both csv files have been read
+    // load those rescue incident objects back to their rescue teams object linking those two
+    //by looping through every loaded incident
+    //its basically for reconnecting the assigned incidents back to their assigned teams
+    //it connects back the two classes together
+    private void restoreAssignments(IncidentManager manager, ArrayList<String> problems) {
+        ArrayList<RescueIncident> incidents = manager.getIncidents();
+        for (int i = 0; i < incidents.size(); i++) {
+            RescueIncident incident = incidents.get(i);
+            if (incident.getStatus() == IncidentStatus.Assigned) {
+                RescueTeam team = manager.findTeam(incident.getAssignedTeamId());
+                if (team == null) {
+                    problems.add("Incident " + incident.getIncidentId()
+                            + " was assigned to an unknown team, so it is pending again.");
+                    incident.setStatus(IncidentStatus.Assignment_Pending);
+                    incident.setAssignedTeamId("");
+                } else {
+                    try {
+                        team.assignIncident(incident.getIncidentId());
+                    } catch (TeamUnavailableException e) {
+                        problems.add("Could not restore " + incident.getIncidentId() + ": " + e.getMessage());
+                    }
+                }
+            }
+        }
+    }
+
 }
