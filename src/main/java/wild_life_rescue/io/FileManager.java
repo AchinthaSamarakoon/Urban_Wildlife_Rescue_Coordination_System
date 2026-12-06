@@ -164,4 +164,39 @@ public class FileManager {
         return lines;
     }
 
+
+
+
+
+
+    // Turning a row into an object
+
+
+
+    //splits the csv into 15 fields checking the column count and converts each into its matching java object
+    //and returns the incident
+    private RescueIncident parseIncident(String line) throws RescueSystemException {
+        String[] parts = line.split(",", -1);
+        if (parts.length != 15) {
+            throw new InvalidCsvDataException("expected 15 columns but found " + parts.length);
+        }
+        AnimalType type = Validator.animalTypeValidator(parts[1]);
+        AnimalCondition condition = AnimalCondition.valueOf(parts[2]);
+        int count = Integer.parseInt(parts[4]);
+        boolean danger = Boolean.parseBoolean(parts[5]);
+        Reporter reporter = new Reporter(parts[7], parts[8], parts[9]);
+
+        RescueIncident incident = new RescueIncident(parts[0], new Animal(type), condition,
+                parts[3], count, danger, parts[6], reporter);
+
+        incident.setPriority(Integer.parseInt(parts[10]), PriorityLevel.valueOf(parts[11]));
+        incident.setStatus(IncidentStatus.valueOf(parts[12]));
+        incident.setAssignedTeamId(parts[13]);
+        incident.setReportedAt(LocalDateTime.parse(parts[14]));
+        return incident;
+    }
+
+
+
+
 }
