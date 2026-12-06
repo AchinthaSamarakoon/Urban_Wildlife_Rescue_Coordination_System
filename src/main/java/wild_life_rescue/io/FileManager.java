@@ -197,6 +197,50 @@ public class FileManager {
     }
 
 
+    //splits the csv into 7 fields checking the column count and converts each into its matching java object
+    //and returns the incident
+    private RescueTeam parseTeam(String line) throws RescueSystemException {
+        String[] parts = line.split(",", -1);
+        if (parts.length != 7) {
+            throw new InvalidCsvDataException("expected 7 columns but found " + parts.length);
+        }
+
+        ArrayList<TeamMember> members = new ArrayList<>();
+        String[] memberItems = parts[1].split(";");
+        for (int i = 0; i < memberItems.length; i++) {
+            String[] details = memberItems[i].split("\\|");
+            members.add(new TeamMember(details[0], details[1], details[2]));
+        }
+
+        ArrayList<AnimalType> categories = new ArrayList<>();
+        String[] categoryItems = parts[2].split(";");
+        for (int i = 0; i < categoryItems.length; i++) {
+            categories.add(Validator.animalTypeValidator(categoryItems[i]));
+        }
+
+        ArrayList<String> skills = new ArrayList<>();
+        if (!parts[3].isBlank()) {
+            String[] skillItems = parts[3].split(";");
+            for (int i = 0; i < skillItems.length; i++) {
+                skills.add(skillItems[i]);
+            }
+        }
+
+        ArrayList<Equipment> equipment = new ArrayList<>();
+        if (!parts[4].isBlank()) {
+            String[] equipmentItems = parts[4].split(";");
+            for (int i = 0; i < equipmentItems.length; i++) {
+                String[] details = equipmentItems[i].split("\\|");
+                equipment.add(new Equipment(details[0], details[1]));
+            }
+        }
+
+        int max = Integer.parseInt(parts[5]);
+        RescueTeam team = new RescueTeam(parts[0], members, categories, skills, equipment, max);
+        team.setStatus(TeamStatus.valueOf(parts[6]));
+        return team;
 
 
+
+    }
 }
