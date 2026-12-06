@@ -35,5 +35,53 @@ public class FileManager {
         this.teamsPath = teamsPath;
     }
 
+    //Saving to csv
+
+    //calls the saveAll method first and saveIncidents after
+    public void saveAll(IncidentManager manager) throws FileOperationException {
+        saveTeams(manager.getTeams());
+        saveIncidents(manager.getIncidents());
+    }
+
+    //creates a array list called lines and loop through the incident and make the lines and hand it over to the write files method
+    //it also adds the header 1st
+    public void saveIncidents(ArrayList<RescueIncident> incidents) throws FileOperationException {
+        ArrayList<String> lines = new ArrayList<>();
+        lines.add(INCIDENT_HEADER);
+        for (int i = 0; i < incidents.size(); i++) {
+            lines.add(incidents.get(i).toCsvFormat());
+        }
+        writeFile(incidentsPath, lines);
+    }
+
+    //creates a array list called lines and loop through the teams and make the lines and hand it over to the write files method
+    //it also adds the header 1st
+    public void saveTeams(ArrayList<RescueTeam> teams) throws FileOperationException {
+        ArrayList<String> lines = new ArrayList<>();
+        lines.add(TEAM_HEADER);
+        for (int i = 0; i < teams.size(); i++) {
+            lines.add(teams.get(i).toCsvFormat());
+        }
+        writeFile(teamsPath, lines);
+    }
+
+
+    //opens a buffered reader and write to the csv with a loop
+    //also check whether the file exist or not first and after
+    private void writeFile(String path, ArrayList<String> lines) throws FileOperationException {
+        File file = new File(path);
+        File folder = file.getParentFile();
+        if (folder != null && !folder.exists()) {
+            folder.mkdirs();
+        }
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+            for (int i = 0; i < lines.size(); i++) {
+                writer.write(lines.get(i));
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            throw new FileOperationException("Could not write to " + path, e);
+        }
+    }
 
 }
