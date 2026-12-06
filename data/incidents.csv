@@ -1,0 +1,8 @@
+incidentId,animalType,condition,location,count,immediateDanger,specialRequirements,reporterName,reporterContact,reporterType,priorityScore,priorityLevel,status,assignedTeamId,reportedAt
+INC001,Bird,Injured,Galle Road Colombo,2,true,climbing equipment,Sunil Fernando,0771112223,Public,90,Critical,Assignment_Pending,,2026-12-01T09:30:00
+INC002,Mammal,Trapped,Old tree in Kandy,1,false,,Amaya Silva,0712223334,Staff,40,Medium,Assignment_Pending,,2026-12-01T10:15:00
+INC003,Reptile,Abandoned,Pettah market,3,false,,Nuwan Perera,0723334445,Public,35,Medium,Assignment_Pending,,2026-12-01T11:00:00
+INC004,Bird,Trapped,Colombo railway station,1,true,climbing equipment,Hasini De Silva,0734445556,Staff,80,Critical,Assignment_Pending,,2026-12-02T08:45:00
+INC005,Mammal,Abandoned,Peradeniya park,1,false,,Kasun Bandara,0745556667,Public,20,Low,Assignment_Pending,,2026-12-02T09:20:00
+INC006,Reptile,Injured,Kelani river bank,6,true,animal carrier,Priya Jayawardena,0756667778,Public,100,Critical,Assigned,T002,2026-12-02T10:05:00
+INC007,Mammal,Injured,Nugegoda fence,2,false,,Mahesh Gunawardena,0767778889,Staff,50,High,Completed,T001,2026-11-30T14:30:00

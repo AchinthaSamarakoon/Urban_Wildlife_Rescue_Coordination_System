@@ -1,0 +1,4 @@
+teamId,members,animalCategories,skills,equipment,maxIncidents,status
+T001,Nimal Perera|0771234567|Leader;Kamal Silva|0712345678|Medic,Bird;Mammal,climbing;netting,E001|climbing equipment;E002|animal carrier,2,Available
+T002,Ruwan Jayasinghe|0763456789|Leader,Reptile,handling,E003|animal carrier,1,Assigned
+T003,Dilani Fernando|0755551234|Leader;Sahan Wijesinghe|0701239876|Medic,Mammal;Bird,first aid,E004|animal carrier,3,Available
