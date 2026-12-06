@@ -35,7 +35,7 @@ public class FileManager {
         this.teamsPath = teamsPath;
     }
 
-    //Saving to csv
+    //Saving to csv form the system
 
     //calls the saveAll method first and saveIncidents after
     public void saveAll(IncidentManager manager) throws FileOperationException {
@@ -83,5 +83,47 @@ public class FileManager {
             throw new FileOperationException("Could not write to " + path, e);
         }
     }
+
+
+
+
+    //loading data into the system
+
+    //calls all the loading methods
+    //and creates a list to add errors happened during the data loading
+    public ArrayList<String> loadAll(IncidentManager manager) {
+        ArrayList<String> problems = new ArrayList<>();
+        try {
+            problems.addAll(loadTeams(manager));
+            problems.addAll(loadIncidents(manager));
+        } catch (FileOperationException e) {
+            problems.add(e.getMessage());
+        }
+        restoreAssignments(manager, problems);
+        return problems;
+    }
+
+
+    //Read lines from the teams csv using a loop that counts per line and also skips blank lines and faulty lines
+    public ArrayList<String> loadTeams(IncidentManager manager) throws FileOperationException {
+        ArrayList<String> problems = new ArrayList<>();
+        ArrayList<String> lines = readFile(teamsPath);
+        for (int i = 1; i < lines.size(); i++) {          // i = 1 skips the header line
+            if (lines.get(i).isBlank()) {
+                continue;
+            }
+            try {
+                RescueTeam team = parseTeam(lines.get(i));
+                manager.addTeam(team);
+            } catch (RescueSystemException e) {
+                problems.add("Teams file, line " + (i + 1) + " skipped: " + e.getMessage());
+            } catch (RuntimeException e) {
+                problems.add("Teams file, line " + (i + 1) + " skipped: the data is not in the expected format.");
+            }
+        }
+        return problems;
+    }
+
+
 
 }
