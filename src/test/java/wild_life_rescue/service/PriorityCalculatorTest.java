@@ -1,7 +1,6 @@
 package wild_life_rescue.service;
 
 import org.junit.jupiter.api.Test;
-import service.PriorityCalculator;
 import wild_life_rescue.model.AnimalCondition;
 import wild_life_rescue.model.PriorityLevel;
 
