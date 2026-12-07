@@ -1,6 +1,6 @@
 package wild_life_rescue.ui;
 
-import wild_life_rescue.service.IncidentManager;
+import service.IncidentManager;
 
 public class ReportMenu {
 

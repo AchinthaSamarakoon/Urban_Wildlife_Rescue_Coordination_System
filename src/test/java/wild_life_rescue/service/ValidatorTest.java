@@ -1,11 +1,12 @@
 package wild_life_rescue.service;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import org.junit.jupiter.api.Test;
+import service.Validator;
 import wild_life_rescue.exception.RescueSystemException;
 import wild_life_rescue.model.AnimalCondition;
 import wild_life_rescue.model.AnimalType;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ValidatorTest {
 

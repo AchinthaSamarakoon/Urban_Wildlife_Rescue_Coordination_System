@@ -1,10 +1,11 @@
 package wild_life_rescue.service;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import org.junit.jupiter.api.Test;
+import service.PriorityCalculator;
 import wild_life_rescue.model.AnimalCondition;
 import wild_life_rescue.model.PriorityLevel;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PriorityCalculatorTest {
     private PriorityCalculator calculator = new PriorityCalculator();

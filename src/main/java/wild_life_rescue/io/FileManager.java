@@ -10,8 +10,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import wild_life_rescue.exception.*;
 import wild_life_rescue.model.*;
-import wild_life_rescue.service.IncidentManager;
-import wild_life_rescue.service.Validator;
+import service.IncidentManager;
+import service.Validator;
 
 
 // Assumed file format: the first line is a header, every other line is one record.

@@ -5,8 +5,8 @@ import wild_life_rescue.model.AnimalCondition;
 import wild_life_rescue.model.AnimalType;
 import wild_life_rescue.model.Reporter;
 import wild_life_rescue.model.RescueIncident;
-import wild_life_rescue.service.IncidentManager;
-import wild_life_rescue.service.Validator;
+import service.IncidentManager;
+import service.Validator;
 
 //to process multiple reoprts at the same time
 public class IncidentIntakeWorker implements Runnable{
