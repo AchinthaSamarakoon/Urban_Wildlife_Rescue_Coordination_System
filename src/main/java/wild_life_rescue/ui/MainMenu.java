@@ -23,6 +23,7 @@ public class MainMenu {
             System.out.println("  1. Incidents");
             System.out.println("  2. Teams");
             System.out.println("  3. Reports");
+            System.out.println("  4. Concurrent operations");
             System.out.println("  0. Save and exit");
 
             int choice = InputReader.askChoice(0, 3);
@@ -33,7 +34,10 @@ public class MainMenu {
                 TeamMenu.run(manager, fileManager);
             } else if (choice == 3) {
                 ReportMenu.run(manager);
-            } else {
+            } else if (choice == 4) {                               // new branch
+                ConcurrencyMenu.run(manager, fileManager);
+            }
+            else {
                 saveData(manager, fileManager);
                 ConsolePrinter.printMessage("Goodbye.");
                 running = false;
