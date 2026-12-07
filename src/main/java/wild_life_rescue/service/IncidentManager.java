@@ -1,4 +1,4 @@
-package service;
+package wild_life_rescue.service;
 
 import java.util.Collections;
 import java.util.ArrayList;

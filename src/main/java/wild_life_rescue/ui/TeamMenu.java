@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import wild_life_rescue.exception.RescueSystemException;
 import wild_life_rescue.io.FileManager;
 import wild_life_rescue.model.*;
-import service.IncidentManager;
+import wild_life_rescue.service.IncidentManager;
 
 public class TeamMenu {
 

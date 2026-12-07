@@ -1,7 +1,7 @@
 package wild_life_rescue;
 
 import wild_life_rescue.io.FileManager;
-import service.IncidentManager;
+import wild_life_rescue.service.IncidentManager;
 import wild_life_rescue.ui.MainMenu;
 
 public class Main {

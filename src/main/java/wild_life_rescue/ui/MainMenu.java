@@ -4,7 +4,7 @@ package wild_life_rescue.ui;
 import java.util.ArrayList;
 import wild_life_rescue.exception.FileOperationException;
 import wild_life_rescue.io.FileManager;
-import service.IncidentManager;
+import wild_life_rescue.service.IncidentManager;
 
 
 public class MainMenu {

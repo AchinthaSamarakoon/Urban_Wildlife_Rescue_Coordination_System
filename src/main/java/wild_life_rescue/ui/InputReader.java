@@ -4,7 +4,7 @@ import java.util.Scanner;
 import wild_life_rescue.exception.RescueSystemException;
 import wild_life_rescue.model.AnimalCondition;
 import wild_life_rescue.model.AnimalType;
-import service.Validator;
+import wild_life_rescue.service.Validator;
 
 public class InputReader {
     private static Scanner scanner = new Scanner(System.in);

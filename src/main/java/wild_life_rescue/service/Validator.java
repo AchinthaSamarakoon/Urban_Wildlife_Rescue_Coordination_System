@@ -1,4 +1,4 @@
-package service;
+package wild_life_rescue.service;
 
 import wild_life_rescue.exception.*;
 import wild_life_rescue.model.*;
