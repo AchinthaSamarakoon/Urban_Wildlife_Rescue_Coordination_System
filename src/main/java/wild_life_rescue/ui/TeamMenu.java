@@ -18,15 +18,19 @@ public class TeamMenu {
             System.out.println("  1. Add a team");
             System.out.println("  2. View all teams");
             System.out.println("  0. Back");
+            System.out.println("  3. Delete a team");
 
-            int choice = InputReader.askChoice(0, 2);
+            int choice = InputReader.askChoice(0, 3);
 
             if (choice == 1) {
                 addTeam(manager);
                 MainMenu.saveData(manager, fileManager);
             } else if (choice == 2) {
                 ConsolePrinter.printTeams(manager.getTeams());
-            } else {
+            }else if (choice == 3) {
+                deleteTeam(manager);
+                MainMenu.saveData(manager, fileManager);
+            }else {
                 running = false;
             }
         }
@@ -93,6 +97,21 @@ public class TeamMenu {
             ConsolePrinter.printMessage("Team " + team.getTeamId() + " added.");
         } catch (RescueSystemException e) {
             ConsolePrinter.printMessage("Could not add the team: " + e.getMessage());
+        }
+    }
+
+
+
+
+
+    //check whether the team exist and delete the team if the team currently not doing a job
+    private static void deleteTeam(IncidentManager manager) {
+        String id = InputReader.readLine("Team ID to delete: ").trim();
+        try {
+            manager.removeTeam(id);
+            ConsolePrinter.printMessage("Team " + id + " deleted.");
+        } catch (RescueSystemException e) {
+            ConsolePrinter.printMessage("Could not delete: " + e.getMessage());
         }
     }
 }
