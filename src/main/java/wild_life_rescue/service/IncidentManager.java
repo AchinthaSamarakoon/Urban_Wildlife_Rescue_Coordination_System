@@ -222,4 +222,18 @@ public class IncidentManager {
 
 
 
+
+    //removes a team only if it has no active incidents
+    public void removeTeam(String teamId) throws RescueSystemException {
+        RescueTeam team = findTeam(teamId);
+        if (team == null) {
+            throw new InvalidTeamInfoException("No team with ID " + teamId);
+        }
+        int workload = team.getCurrentWorkload();
+        if (workload > 0) {
+            throw new TeamUnavailableException("Team " + teamId + " still has active incidents.");
+        }
+        teams.remove(team);
+    }
+
 }
