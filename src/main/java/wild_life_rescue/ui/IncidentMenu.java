@@ -67,8 +67,7 @@ public class IncidentMenu {
         String location = InputReader.askLocation();
         int count = InputReader.askNumber("Number of animals: ", "Number of animals");
         boolean danger = InputReader.askYesNo("Is the animal in immediate danger?");
-        String requirements = InputReader.readLine("Special requirements (press Enter for none): ").trim();
-
+        String requirements = InputReader.readLine("Special requirements (press Enter for none): ").replace(",", " ").replace(";", " ").replace("|", " ").trim();
         try {
             RescueIncident incident = manager.reportIncident(type, condition, location,
                     count, danger, requirements, reporter);

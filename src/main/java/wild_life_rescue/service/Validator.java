@@ -11,6 +11,9 @@ public class Validator {
         if(text==null||text.isBlank()){
             throw new RescueSystemException("field cant be empty");
         }
+        if(hasFileSeparator(text)){
+            throw new RescueSystemException(fieldName + " cant have commas, semicolons or |");
+        }
         return text.trim();
     }
 
@@ -19,6 +22,9 @@ public class Validator {
     public static String locationValidator(String text) throws RescueSystemException{
         if(text==null||text.isBlank()){
             throw new RescueSystemException("location cant be empty");
+        }
+        if(hasFileSeparator(text)){
+            throw new RescueSystemException(text + " location cant have commas, semicolons or |");
         }
         return text.trim();
     }
@@ -85,17 +91,13 @@ public class Validator {
         throw new RescueSystemException("Invalid animal condition Choose one of: " + options);
     }
 
-
-
-
-
-
-
-
-
-
-
-
+    //the csv files use , ; and | to split values so the user's text must not contain them
+    public static boolean hasFileSeparator(String text){
+        if(text.contains(",")||text.contains(";")||text.contains("|")){
+            return true;
+        }
+        return false;
+    }
 
 
 
