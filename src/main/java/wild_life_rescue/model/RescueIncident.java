@@ -137,22 +137,6 @@ public class RescueIncident implements CsvSerializable, Comparable<RescueInciden
 
     //sorting
 
-    //returns true if the incident should be handled first
-    //a higher score comes should done first
-    //if the score is simmilar the earlier report comes first
-
-    public boolean isMoreUrgentThan(RescueIncident other){
-        if(this.priorityScore > other.priorityScore){
-            return true;
-        }
-        if(this.priorityScore < other.priorityScore){
-            return false;
-        }
-        if(this.reportedAt.isBefore(other.reportedAt)){
-            return true;
-        }
-        return false;
-    }
 
     // turns the priority level into a number so levels can be compared: bigger = more urgent
     // an incident that is not assessed yet gets 0
@@ -204,21 +188,6 @@ public class RescueIncident implements CsvSerializable, Comparable<RescueInciden
         }
         return 0;
     }
-
-
-
-
-
-    // a comma inside the text would break the CSV columns, so it is replaced with a space.
-    //its for the data that already has a comma included in the data
-    // null becomes an empty text.
-    private String clean(String text) {
-        if (text == null) {
-            return "";
-        }
-        return text.replace(",", " ").trim();
-    }
-
 
 
 
