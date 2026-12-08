@@ -26,7 +26,7 @@ public class MainMenu {
             System.out.println("  4. Concurrent operations");
             System.out.println("  0. Save and exit");
 
-            int choice = InputReader.askChoice(0, 3);
+            int choice = InputReader.askChoice(0, 4);
 
             if (choice == 1) {
                 IncidentMenu.run(manager, fileManager);
