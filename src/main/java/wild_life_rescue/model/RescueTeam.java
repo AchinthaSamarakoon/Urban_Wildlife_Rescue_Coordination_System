@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import wild_life_rescue.exception.*;
 
-public class RescueTeam implements CsvSerializable{
+public class RescueTeam{
     private String teamId;
     private ArrayList<TeamMember> members;
     private ArrayList<AnimalType> animalCategories;
@@ -127,7 +127,6 @@ public class RescueTeam implements CsvSerializable{
     //makes the  formated text to save into the csv
     // teamId,members,animalCategories,skills,equipment,maxIncidents,status
     // members are  name|contact|role  and equipment is  id|name  (each item separated by ;)
-    @Override
     public String toCsvFormat() {
         String memberText = "";
         for (int i = 0; i < members.size(); i++) {

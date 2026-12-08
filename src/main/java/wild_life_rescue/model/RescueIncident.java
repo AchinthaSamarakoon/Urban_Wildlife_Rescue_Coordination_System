@@ -2,7 +2,7 @@ package wild_life_rescue.model;
 import java.time.LocalDateTime;
 import wild_life_rescue.exception.*;
 
-public class RescueIncident implements CsvSerializable, Comparable<RescueIncident> {
+public class RescueIncident implements Comparable<RescueIncident> {
     private String incidentId;
     private Animal animal;
     private AnimalCondition condition;
@@ -192,7 +192,6 @@ public class RescueIncident implements CsvSerializable, Comparable<RescueInciden
 
 
     //converts the objects into a single comma separated format so it can bw saved to a file later
-    @Override
     public String toCsvFormat() {
         String teamIdText = "";
         if (assignedTeamId != null) {
