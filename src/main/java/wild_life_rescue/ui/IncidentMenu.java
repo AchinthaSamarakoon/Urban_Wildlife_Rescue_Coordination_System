@@ -53,7 +53,7 @@ public class IncidentMenu {
 
 
     //takes the inputs for the report from the user and passes it onto the input reader to validate the user input
-    private static void reportIncident(IncidentManager manager) {
+    public static void reportIncident(IncidentManager manager) {
         ConsolePrinter.printBanner("REPORT AN INCIDENT");
         String name = InputReader.askText("Your name: ", "Name");
         String contact = InputReader.askText("Your contact number: ", "Contact");
@@ -159,7 +159,7 @@ public class IncidentMenu {
 
 
     //shows the user currently assigned incidents and lets the user to make the incident complete after user input
-    private static void completeIncident(IncidentManager manager) {
+    public static void completeIncident(IncidentManager manager) {
         ArrayList<RescueIncident> all = manager.getIncidents();
         ArrayList<RescueIncident> assigned = new ArrayList<>();
         for (int i = 0; i < all.size(); i++) {
