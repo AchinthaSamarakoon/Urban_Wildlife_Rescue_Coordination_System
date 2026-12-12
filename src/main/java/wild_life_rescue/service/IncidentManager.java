@@ -153,6 +153,24 @@ public class IncidentManager {
     }
 
 
+
+
+    // Loops through incidents, collects only those with IncidentStatus.Assigned
+// sorts that filtered list by urgency, and returns it.
+    public ArrayList<RescueIncident> getAssignedIncidents() {
+        ArrayList<RescueIncident> assigned = new ArrayList<>();
+        for (int i = 0; i < incidents.size(); i++) {
+            RescueIncident current = incidents.get(i);
+            IncidentStatus status = current.getStatus();
+            if (status == IncidentStatus.Assigned) {
+                assigned.add(current);
+            }
+        }
+        sortByUrgency(assigned);
+        return assigned;
+    }
+
+
     //calls the sort in collection
     //which uses RescueIncident's compareTo method to order incidents from most urgent to least urgent.
     private void sortByUrgency(ArrayList<RescueIncident> list) {

@@ -9,9 +9,9 @@ public class ConsolePrinter {
 
     public static void printBanner(String title) {
         System.out.println();
-        System.out.println("==================================================");
+        System.out.println("============================================================================================");
         System.out.println("  " + title);
-        System.out.println("==================================================");
+        System.out.println("============================================================================================");
     }
 
     public static void printMessage(String message) {

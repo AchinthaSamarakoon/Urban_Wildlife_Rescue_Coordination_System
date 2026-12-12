@@ -19,12 +19,12 @@ public class MainMenu {
 
         boolean running = true;
         while (running) {
-            ConsolePrinter.printBanner("URBAN WILDLIFE RESCUE COORDINATION SYSTEM");
-            System.out.println("  1. Incidents");
-            System.out.println("  2. Teams");
-            System.out.println("  3. Reports");
-            System.out.println("  4. Concurrent operations");
-            System.out.println("  0. Save and exit");
+            ConsolePrinter.printBanner("                        URBAN WILDLIFE RESCUE COORDINATION SYSTEM");
+System.out.println("                           1. Incidents");
+System.out.println("                           2. Teams");
+System.out.println("                           3. Reports");
+System.out.println("                           4. Concurrent operations");
+System.out.println("                           0. Save and exit");
 
             int choice = InputReader.askChoice(0, 4);
 
@@ -39,7 +39,7 @@ public class MainMenu {
             }
             else {
                 saveData(manager, fileManager);
-                ConsolePrinter.printMessage("Goodbye.");
+                ConsolePrinter.printMessage("                                           Goodbye.");
                 running = false;
             }
         }

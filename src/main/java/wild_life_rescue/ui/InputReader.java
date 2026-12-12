@@ -23,6 +23,7 @@ public class InputReader {
         int choice = -1;
         boolean valid = false;
         while (!valid) {
+            System.out.println();
             String text = readLine("Enter your choice: ");
             try {
                 choice = Integer.parseInt(text.trim());

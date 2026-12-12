@@ -28,7 +28,12 @@ public class IncidentMenu {
                 reportIncident(manager);
                 MainMenu.saveData(manager, fileManager);
             } else if (choice == 2) {
-                ConsolePrinter.printIncidentList(manager.getSortedIncidents());
+                ConsolePrinter.printBanner("PENDING INCIDENTS");
+                ConsolePrinter.printIncidentList(manager.getPendingIncidents());
+                ConsolePrinter.printBanner("ASSIGNED INCIDENTS");
+                ConsolePrinter.printIncidentList(manager.getAssignedIncidents());
+                ConsolePrinter.printBanner("COMPLETED INCIDENTS");
+                ConsolePrinter.printIncidentList(manager.getCompletedIncidents());
             } else if (choice == 3) {
                 ConsolePrinter.printIncidentList(manager.getPendingIncidents());
             } else if (choice == 4) {
