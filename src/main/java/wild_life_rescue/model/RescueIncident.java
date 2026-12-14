@@ -2,7 +2,7 @@ package wild_life_rescue.model;
 import java.time.LocalDateTime;
 import wild_life_rescue.exception.*;
 
-public class RescueIncident implements Comparable<RescueIncident> {
+public class RescueIncident{
     private String incidentId;
     private Animal animal;
     private AnimalCondition condition;
@@ -164,7 +164,6 @@ public class RescueIncident implements Comparable<RescueIncident> {
 // 1) a higher priority level comes first (all Critical before High, High before Medium...)
 // 2) the same level: the higher score comes first
 // 3) the same score: the earlier report comes first
-    @Override
     public int compareTo(RescueIncident other) {
         int myRank = this.levelRank();
         int otherRank = other.levelRank();

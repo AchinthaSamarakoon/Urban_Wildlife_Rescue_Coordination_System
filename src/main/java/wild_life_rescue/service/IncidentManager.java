@@ -1,6 +1,5 @@
 package wild_life_rescue.service;
 
-import java.util.Collections;
 import java.util.ArrayList;
 import wild_life_rescue.exception.*;
 import wild_life_rescue.model.*;
@@ -171,10 +170,19 @@ public class IncidentManager {
     }
 
 
-    //calls the sort in collection
-    //which uses RescueIncident's compareTo method to order incidents from most urgent to least urgent.
+    // selection sort: each round, move the most urgent incident to the front
     private void sortByUrgency(ArrayList<RescueIncident> list) {
-        Collections.sort(list);
+        for (int i = 0; i < list.size() - 1; i++) {
+            int mostUrgent = i;
+            for (int j = i + 1; j < list.size(); j++) {
+                if (list.get(j).compareTo(list.get(mostUrgent)) < 0) {
+                    mostUrgent = j;
+                }
+            }
+            RescueIncident temp = list.get(i);
+            list.set(i, list.get(mostUrgent));
+            list.set(mostUrgent, temp);
+        }
     }
 
 
