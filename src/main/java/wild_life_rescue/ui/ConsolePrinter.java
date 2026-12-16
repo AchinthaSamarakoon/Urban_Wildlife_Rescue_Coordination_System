@@ -8,10 +8,10 @@ public class ConsolePrinter {
     private ConsolePrinter() {}
 
     public static void printBanner(String title) {
-        System.out.println();
-        System.out.println("============================================================================================");
-        System.out.println("  " + title);
-        System.out.println("============================================================================================");
+        ArrayList<String> lines = bannerLines(title);
+        for (int i = 0; i < lines.size(); i++) {
+            System.out.println(lines.get(i));
+        }
     }
 
     public static void printMessage(String message) {
@@ -20,22 +20,9 @@ public class ConsolePrinter {
 
 
     public static void printIncidentList(ArrayList<RescueIncident> list) {
-        if (list.size() == 0) {
-            printMessage("No incidents to show.");
-        } else {
-            System.out.printf("%-8s %-9s %-10s %-9s %-6s %-18s %-19s%n",
-                    "ID", "Animal", "Condition", "Priority", "Score", "Status", "Location");
-            for (int i = 0; i < list.size(); i++) {
-                RescueIncident incident = list.get(i);
-                System.out.printf("%-8s %-9s %-10s %-9s %-6d %-18s %-19s%n",
-                        incident.getIncidentId(),
-                        incident.getAnimal().getAnimalType(),
-                        incident.getCondition(),
-                        incident.getPriorityLevel(),
-                        incident.getPriorityScore(),
-                        incident.getStatus(),
-                        incident.getLocation());
-            }
+        ArrayList<String> lines = incidentLines(list);
+        for (int i = 0; i < lines.size(); i++) {
+            System.out.println(lines.get(i));
         }
     }
 
@@ -93,6 +80,41 @@ public class ConsolePrinter {
         System.out.println();
         System.out.println("  >> " + message);
         System.out.println();
+    }
+
+
+
+    public static ArrayList<String> bannerLines(String title) {
+        ArrayList<String> lines = new ArrayList<>();
+        lines.add("");
+        lines.add("============================================================================================");
+        lines.add("  " + title);
+        lines.add("============================================================================================");
+        return lines;
+    }
+
+    public static ArrayList<String> incidentLines(ArrayList<RescueIncident> list) {
+        ArrayList<String> lines = new ArrayList<>();
+        if (list.size() == 0) {
+            lines.add("  >> No incidents to show.");
+        } else {
+            String header = String.format("%-8s %-9s %-10s %-9s %-6s %-18s %-19s",
+                    "ID", "Animal", "Condition", "Priority", "Score", "Status", "Location");
+            lines.add(header);
+            for (int i = 0; i < list.size(); i++) {
+                RescueIncident incident = list.get(i);
+                String row = String.format("%-8s %-9s %-10s %-9s %-6d %-18s %-19s",
+                        incident.getIncidentId(),
+                        incident.getAnimal().getAnimalType(),
+                        incident.getCondition(),
+                        incident.getPriorityLevel(),
+                        incident.getPriorityScore(),
+                        incident.getStatus(),
+                        incident.getLocation());
+                lines.add(row);
+            }
+        }
+        return lines;
     }
 
 }

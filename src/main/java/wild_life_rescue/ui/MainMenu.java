@@ -62,7 +62,7 @@ public class MainMenu {
             } else if (choice == 2) {
                 TeamMenu.run(manager, fileManager);
             } else if (choice == 3) {
-                ReportMenu.run(manager);
+                ReportMenu.run(manager, fileManager);
             } else if (choice == 4) {
                 ConcurrencyMenu.run(manager, fileManager);
             } else {
@@ -98,7 +98,7 @@ public class MainMenu {
             } else if (choice == 3) {
                 ConsolePrinter.printTeams(manager.getTeams());
             } else if (choice == 4) {
-                ReportMenu.run(manager);
+                ReportMenu.run(manager, fileManager);
             } else if (choice == 5) {
                 IncidentMenu.completeIncident(manager);
                 saveData(manager, fileManager);

@@ -84,6 +84,10 @@ public class FileManager {
         }
     }
 
+    //writes the rescue report lines into a text file
+    public void saveReport(String path, ArrayList<String> lines) throws FileOperationException {
+        writeFile(path, lines);
+    }
 
 
 
