@@ -37,7 +37,7 @@ public class MainMenu {
                 runReporterMenu(manager, fileManager);
             } else {
                 saveData(manager, fileManager);
-                ConsolePrinter.printMessage("                                           Goodbye.");
+                ConsolePrinter.printMessage("                          Goodbye.......");
                 running = false;
             }
         }
