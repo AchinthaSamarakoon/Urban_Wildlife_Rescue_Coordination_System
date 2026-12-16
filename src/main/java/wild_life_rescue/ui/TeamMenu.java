@@ -14,11 +14,11 @@ public class TeamMenu {
     public static void run(IncidentManager manager, FileManager fileManager) {
         boolean running = true;
         while (running) {
-            ConsolePrinter.printBanner("RESCUE TEAMS");
+            ConsolePrinter.printBanner("MANAGE TEAMS");
             System.out.println("  1. Add a team");
             System.out.println("  2. View all teams");
-            System.out.println("  0. Back");
             System.out.println("  3. Delete a team");
+            System.out.println("  0. Back");
 
             int choice = InputReader.askChoice(0, 3);
 

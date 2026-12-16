@@ -52,7 +52,7 @@ public class InputReader {
                 result = Validator.textValidator(text, fieldName);
                 valid = true;
             } catch (RescueSystemException e) {
-                ConsolePrinter.printMessage(e.getMessage());
+                ConsolePrinter.printError(e.getMessage());
             }
         }
         return result;
@@ -70,7 +70,7 @@ public class InputReader {
                 result = Validator.locationValidator(text);
                 valid = true;
             } catch (RescueSystemException e) {
-                ConsolePrinter.printMessage(e.getMessage());
+                ConsolePrinter.printError(e.getMessage());
             }
         }
         return result;
@@ -87,7 +87,7 @@ public class InputReader {
                 result = Validator.intvalidator(text, fieldName);
                 valid = true;
             } catch (RescueSystemException e) {
-                ConsolePrinter.printMessage(e.getMessage());
+                ConsolePrinter.printError(e.getMessage());
             }
         }
         return result;
@@ -103,7 +103,7 @@ public class InputReader {
                 result = Validator.polarValidator(text);
                 valid = true;
             } catch (RescueSystemException e) {
-                ConsolePrinter.printMessage(e.getMessage());
+                ConsolePrinter.printError(e.getMessage());
             }
         }
         return result;
@@ -121,7 +121,7 @@ public class InputReader {
                 result = Validator.animalTypeValidator(text);
                 valid = true;
             } catch (RescueSystemException e) {
-                ConsolePrinter.printMessage(e.getMessage());
+                ConsolePrinter.printError(e.getMessage());
             }
         }
         return result;
@@ -139,7 +139,7 @@ public class InputReader {
                 result = Validator.animalConditionValidator(text);
                 valid = true;
             } catch (RescueSystemException e) {
-                ConsolePrinter.printMessage(e.getMessage());
+                ConsolePrinter.printError(e.getMessage());
             }
         }
         return result;

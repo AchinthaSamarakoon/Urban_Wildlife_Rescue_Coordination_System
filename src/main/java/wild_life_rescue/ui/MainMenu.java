@@ -50,7 +50,7 @@ public class MainMenu {
         while (running) {
             ConsolePrinter.printBanner("                        RESCUE COORDINATOR");
             System.out.println("                           1. Incidents");
-            System.out.println("                           2. Teams");
+            System.out.println("                           2. Manage Teams");
             System.out.println("                           3. Reports");
             System.out.println("                           4. Concurrent operations");
             System.out.println("                           0. Back to login");

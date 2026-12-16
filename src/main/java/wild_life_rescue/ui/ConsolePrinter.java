@@ -87,4 +87,12 @@ public class ConsolePrinter {
         }
     }
 
+
+    //prints an error with a blank line before and after so the next question is easy to see
+    public static void printError(String message) {
+        System.out.println();
+        System.out.println("  >> " + message);
+        System.out.println();
+    }
+
 }
